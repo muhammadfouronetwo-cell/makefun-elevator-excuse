@@ -33,6 +33,8 @@ def validate(text: str) -> str:
         raise ValueError("no padding whitespace")
     if not text.endswith("."):
         raise ValueError("entry should end as a complete sentence")
+    if "  " in text:
+        raise ValueError("single spaces only, it is one spoken line")
     return text
 
 
